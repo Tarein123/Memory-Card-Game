@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">Memory Card Game</div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="instructions.html">Instructions</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="menu">
+            <button id="soloBtn" class="menu-btn">START SOLO GAME</button>
+            <button id="multiplayerBtn" class="menu-btn">START 2-PLAYER GAME</button>
+        </section>
+
+        <section class="preview">
+            <div class="card-grid">
+                <!-- 1 -->
+                <div class="card-ex img1"></div>
+                <div class="card-ex img2"></div>
+                <div class="card-ex img3"></div>
+                <div class="card-ex img4"></div>
+
+                <!-- 2 -->
+                <div class="card-ex img5"></div>
+                <div class="card-ex revealed strawberry"><img src="img/strawberry.png" alt=""></div>
+                <div class="card-ex img6"></div>
+                <div class="card-ex img7"></div>
+
+                <!-- 3 -->
+                <div class="card-ex img8"></div>
+                <div class="card-ex revealed apple"><img src="img/apple.png" alt=""></div>
+                <div class="card-ex img9"></div>
+
+                <!-- 4 -->
+                <div class="card-ex img10"></div>
+                <div class="card-ex"></div>
+                <div class="card-ex img12"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const soloBtn = document.getElementById('soloBtn');
+
+        soloBtn.addEventListener('click', () => {
+            // Add a small delay so the user sees the button 'press' animation
+            setTimeout(() => {
+                window.location.href = 'sologame.html';
+            }, 150);
+        });
+
+        const multiplayerBtn = document.getElementById('multiplayerBtn');
+
+        multiplayerBtn.addEventListener('click', () => {
+            // Add a small delay so the user sees the button 'press' animation
+            setTimeout(() => {
+                window.location.href = 'twoplayersgame.html';
+            }, 150);
+        });
+    </script>
+
+</body>
+
+</html>

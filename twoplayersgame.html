@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-Players Game Play</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            display: flex;
+            height: calc(100vh - 80px);
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            padding: 20px;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 320px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 25px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            color: #007bff;
+        }
+
+        /* Game Board */
+        .game-board-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .game-board {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 90px);
+            grid-template-rows: repeat(4, 90px);
+            gap: 10px;
+        }
+
+        .reset-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .reset-btn:hover {
+            background-color: #007bff;
+            transform: translateY(-3px);
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+            user-select: none;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .card.flipped {
+            background-color: #f8f9fa;
+            border: 2px solid #007bff;
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0);
+        }
+
+        .card.correct {
+            border: 3px solid #28a745 !important;
+            background-color: #e8f5e9 !important;
+            transform: scale(1.1) rotateY(180deg);
+            z-index: 10;
+        }
+
+        .card img {
+            pointer-events: none;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .scoreboard {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            min-height: 200px;
+        }
+
+        .scoreboard h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        /* Optional: Highlight the #1 score */
+        #scoreList li:first-child {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .player-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: 0.3s;
+        }
+
+        .circle.active {
+            background: #25e852;
+            box-shadow: 0 0 20px rgba(7, 34, 13, 0.6);
+        }
+    </style>
+
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">Memory Card Game</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="instructions.html" class="active">Instructions</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Player-1 -->
+        <section class="sidebar">
+            <div class="stat-box">
+                PLAYER 1
+            </div>
+
+            <div class="stat-box">
+                MOVES: <span id="p1Moves">0</span>
+            </div>
+
+            <div class="stat-box">
+                SCORE: <span id="p1Score">0</span>
+            </div>
+
+            <div class="player-indicator">
+                <div id="p1Circle" class="circle active"></div>
+            </div>
+        </section>
+
+        <!-- Game Board -->
+        <section class="game-board-wrapper">
+
+            <div class="game-board">
+                <div class="grid" id="grid"></div>
+            </div>
+
+            <button class="reset-btn" onclick="initGame()">RESET GAME</button>
+
+        </section>
+
+        <!-- Player-2 -->
+        <section class="sidebar">
+            <div class="stat-box">
+                PLAYER 2
+            </div>
+
+            <div class="stat-box">
+                MOVES: <span id="p2Moves">0</span>
+            </div>
+
+            <div class="stat-box">
+                SCORE: <span id="p2Score">0</span>
+            </div>
+
+            <div class="player-indicator">
+                <div id="p2Circle" class="circle"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const fruits = [
+            "img/apple.png",
+            "img/banana.png",
+            "img/coconut.png",
+            "img/durian.png",
+            "img/guava.png",
+            "img/kiwi.png",
+            "img/lychee.png",
+            "img/papaya.png",
+            "img/pineapple.png",
+            "img/strawberry.png"
+        ];
+
+        let cards = [...fruits, ...fruits];
+        let flippedCards = [];
+        let matchedCount = 0;
+
+        let currentPlayer = 1;
+
+        let player1 = { moves: 0, score: 0 };
+        let player2 = { moves: 0, score: 0 };
+
+        const grid = document.getElementById("grid");
+        const p1Moves = document.getElementById("p1Moves");
+        const p2Moves = document.getElementById("p2Moves");
+        const p1Score = document.getElementById("p1Score");
+        const p2Score = document.getElementById("p2Score");
+        const p1Circle = document.getElementById("p1Circle");
+        const p2Circle = document.getElementById("p2Circle");
+
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function initGame() {
+            grid.innerHTML = "";
+            cards = shuffle([...fruits, ...fruits]);
+            flippedCards = [];
+            matchedCount = 0;
+
+            player1 = { moves: 0, score: 0 };
+            player2 = { moves: 0, score: 0 };
+            currentPlayer = 1;
+
+            updateUI();
+
+            cards.forEach((imagePath) => {
+                const card = document.createElement("div");
+                card.classList.add("card");
+                card.dataset.value = imagePath;
+                card.addEventListener("click", flipCard);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (this.classList.contains("flipped") ||
+                this.classList.contains("matched") ||
+                flippedCards.length === 2) return;
+
+            const img = document.createElement("img");
+            img.src = this.dataset.value;
+            img.style.width = "80%";
+            img.style.height = "80%";
+            img.style.objectFit = "contain";
+
+            this.appendChild(img);
+            this.classList.add("flipped");
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                incrementMove();
+                checkMatch();
+            }
+        }
+
+        function incrementMove() {
+            if (currentPlayer === 1) {
+                player1.moves++;
+            } else {
+                player2.moves++;
+            }
+            updateUI();
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.value === card2.dataset.value) {
+
+                card1.classList.add("correct");
+                card2.classList.add("correct");
+
+                if (currentPlayer === 1) {
+                    player1.score++;
+                } else {
+                    player2.score++;
+                }
+
+                matchedCount++;
+                flippedCards = [];
+
+                setTimeout(() => {
+                    card1.classList.add("matched");
+                    card2.classList.add("matched");
+
+                    if (matchedCount === fruits.length) {
+                        setTimeout(() => {
+                            declareWinner();
+                            initGame();
+                        }, 500);
+                    }
+                }, 800);
+
+                // SAME PLAYER CONTINUES (no switch)
+
+            } else {
+
+                setTimeout(() => {
+                    card1.innerHTML = "";
+                    card2.innerHTML = "";
+                    card1.classList.remove("flipped");
+                    card2.classList.remove("flipped");
+                    flippedCards = [];
+                    switchPlayer();
+                }, 800);
+            }
+
+            updateUI();
+        }
+
+        function switchPlayer() {
+            currentPlayer = currentPlayer === 1 ? 2 : 1;
+            updateUI();
+        }
+
+        function updateUI() {
+            p1Moves.textContent = player1.moves;
+            p2Moves.textContent = player2.moves;
+            p1Score.textContent = player1.score;
+            p2Score.textContent = player2.score;
+
+            p1Circle.classList.toggle("active", currentPlayer === 1);
+            p2Circle.classList.toggle("active", currentPlayer === 2);
+        }
+
+        function declareWinner() {
+            if (player1.score > player2.score) {
+                alert("Player 1 Wins! 🎉");
+            } else if (player2.score > player1.score) {
+                alert("Player 2 Wins! 🎉");
+            } else {
+                alert("It's a Draw! 🤝");
+            }
+        }
+
+        initGame();
+    </script>
+</body>
+
+</html>
