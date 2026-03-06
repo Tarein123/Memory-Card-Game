@@ -11,17 +11,19 @@
 </head>
 
 <body>
+
+
     <header class="navbar">
         <div class="logo">Memory Card Game</div>
 
         <nav>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="instructions.html">Instructions</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
-
+        
     </header>
 
 
@@ -66,7 +68,6 @@
         const soloBtn = document.getElementById('soloBtn');
 
         soloBtn.addEventListener('click', () => {
-            // Add a small delay so the user sees the button 'press' animation
             setTimeout(() => {
                 window.location.href = 'sologame.html';
             }, 150);
@@ -75,10 +76,16 @@
         const multiplayerBtn = document.getElementById('multiplayerBtn');
 
         multiplayerBtn.addEventListener('click', () => {
-            // Add a small delay so the user sees the button 'press' animation
             setTimeout(() => {
                 window.location.href = 'twoplayersgame.html';
             }, 150);
+        });
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
         });
     </script>
 

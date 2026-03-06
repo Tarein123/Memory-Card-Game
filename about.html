@@ -10,19 +10,24 @@
 </head>
 
 <body>
+
+
     <header class="navbar">
         <div class="logo">Memory Card Game</div>
+
         <nav>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="instructions.html">Instructions</a></li>
-                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="about.html">About</a></li>
             </ul>
         </nav>
+
     </header>
 
-    <main class="container" style="justify-content: center;">
-        
+    <main class="container"
+        style="flex-direction: column; justify-content: center; height: auto; min-height: calc(100vh - 80px);">
+
         <section class="text-section">
             <span class="sub-header">OUR STORY</span>
             <h1>Beyond the Cards</h1>
@@ -45,6 +50,14 @@
 
     </main>
 
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+        });
+    </script>
 
 </body>
 

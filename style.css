@@ -45,6 +45,12 @@ body {
   color: #007bff;
 }
 
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
 .container {
   display: flex;
   height: calc(100vh - 60px);
@@ -189,7 +195,6 @@ body {
 }
 
 /* Instructions Page */
-
 .instructions-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -315,154 +320,4 @@ p {
   background-color: #007bff;
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
-}
-
-/* Solo Game page */
-
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 320px;
-}
-
-.stat-box {
-  background: white;
-  padding: 25px;
-  font-size: 1.4rem;
-  font-weight: 800;
-  text-align: center;
-  border-radius: 20px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  color: #007bff;
-}
-
-.scoreboard {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(5px);
-  padding: 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  height: 250px;
-}
-
-.scoreboard h3 {
-  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
-  margin-bottom: 10px;
-  padding-bottom: 5px;
-  color: #444;
-}
-
-.scoreboard ul {
-  list-style: none;
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: #555;
-}
-
-.reset-btn {
-  background-color: #333;
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 50px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-  text-transform: uppercase;
-}
-
-.reset-btn:hover {
-  background-color: #007bff;
-  transform: translateY(-2px);
-}
-
-.game-board {
-  background: rgba(255, 255, 255, 0.3);
-  padding: 25px;
-  border-radius: 25px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(5, 90px);
-  grid-template-rows: repeat(4, 90px);
-  gap: 15px;
-}
-
-.card {
-  background-color: white;
-  border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  transition:
-    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-    opacity 0.4s;
-  user-select: none;
-}
-
-.card:hover {
-  transform: scale(1.05);
-}
-
-.card:active {
-  transform: scale(0.95);
-}
-
-.card.flipped {
-  background-color: #f8f9fa;
-  border: 2px solid #007bff;
-  transform: rotateY(180deg);
-}
-
-.card.matched {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: scale(0);
-}
-
-.card.correct {
-  border: 3px solid #28a745 !important;
-  background-color: #e8f5e9 !important;
-  transform: scale(1.1) rotateY(180deg);
-  /* Slight pop out effect */
-  z-index: 10;
-}
-
-.card img {
-  pointer-events: none;
-  /* Prevents clicking the image itself */
-  animation: zoomIn 0.3s ease;
-  /* Smooth entrance */
-}
-
-.scoreboard {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(5px);
-  padding: 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  min-height: 200px;
-  /* Adjusted for 5 items */
-}
-
-.scoreboard h3 {
-  font-size: 1.1rem;
-  margin-bottom: 5px;
-  color: #333;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-#scoreList li:first-child {
-  font-weight: bold;
-  font-size: 1.1rem;
-  color: #333;
 }
