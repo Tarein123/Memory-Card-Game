@@ -2,11 +2,11 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About</title>
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
@@ -15,20 +15,30 @@
         <div class="logo">Memory Card Game</div>
 
         <nav>
-            <ul class="nav-links" id="navLinks">
+            <ul id="navLinks" class="nav-links">
+                <li>
+                    <button id="themeToggle" class="theme-btn">
+                        <img id="themeIcon" src="img/dark.png" alt="theme toggle">
+                    </button>
+                </li>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="instructions.html">Instructions</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
 
+        <button id="menuToggle" class="menu-btn">
+            <img id="menuIcon" src="img/menu2.png" alt="menu">
+        </button>
+
     </header>
 
-    <main class="container"
-        style="flex-direction: column; justify-content: center; height: auto; min-height: calc(100vh - 80px);">
+
+    <main class="about-container">
 
         <section class="text-section">
             <span class="sub-header">OUR STORY</span>
+
             <h1>Beyond the Cards</h1>
 
             <p>
@@ -46,8 +56,9 @@
             <a href="index.html" class="cta-btn">PLAY NOW</a>
         </section>
 
-
     </main>
+
+    <script src="javascript.js"></script>
 
 </body>
 

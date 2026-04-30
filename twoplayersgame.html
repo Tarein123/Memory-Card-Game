@@ -2,140 +2,14 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>2-Players Game Play</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="twoplayersgame.css">
 
     <style>
-        .container {
-            display: flex;
-            height: calc(100vh - 80px);
-            align-items: center;
-            justify-content: center;
-            gap: 50px;
-            padding: 20px;
-        }
 
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            width: 320px;
-        }
-
-        .stat-box {
-            background: white;
-            padding: 25px;
-            font-size: 1.4rem;
-            font-weight: 800;
-            text-align: center;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-            color: #007bff;
-        }
-
-        .game-board-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .game-board {
-            background: rgba(255, 255, 255, 0.3);
-            padding: 20px;
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(5, 90px);
-            grid-template-rows: repeat(4, 90px);
-            gap: 10px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: scale(1.05);
-        }
-
-        .card img {
-            width: 70%;
-            height: 70%;
-            object-fit: contain;
-        }
-
-        .button-container {
-            display: flex;
-            gap: 20px;
-        }
-
-        .reset-btn {
-            background: #333;
-            color: white;
-            border: none;
-            padding: 9px 70px;
-            border-radius: 50px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            text-transform: uppercase;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        .menu-btn {
-            background: #333;
-            color: white;
-            border: none;
-            padding: 2px 2px;
-            border-radius: 50px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            text-transform: uppercase;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        .reset-btn:hover,
-        .menu-btn:hover {
-            background: #007bff;
-            transform: translateY(-3px);
-        }
-
-        .menu-btn a,
-        .reset-btn a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .player-indicator {
-            display: flex;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .circle {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: white;
-        }
-
-        .circle.active {
-            background: #25e852;
-            box-shadow: 0 0 20px rgba(7, 34, 13, 0.6);
-        }
     </style>
 </head>
 
@@ -143,90 +17,262 @@
 
     <header class="navbar">
         <div class="logo">Memory Card Game</div>
+
         <nav>
-            <ul class="nav-links">
+            <ul id="navLinks" class="nav-links">
+                <li>
+                    <button id="themeToggle" class="theme-btn">
+                        <img id="themeIcon" src="img/dark.png" alt="theme toggle">
+                    </button>
+                </li>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="instructions.html">Instructions</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
+
+        <button id="menuToggle" class="menu-btn">
+            <img id="menuIcon" src="img/menu2.png" alt="menu">
+        </button>
+
     </header>
 
     <main class="container">
 
+        <audio id="flipSound" src="audio/flip.mp3" preload="auto"></audio>
+        <audio id="matchSound" src="audio/match.mp3" preload="auto"></audio>
+        <audio id="winSound" src="audio/win.mp3" preload="auto"></audio>
+
+        <!-- player 1 -->
         <section class="sidebar">
-
             <div class="stat-box">PLAYER 1</div>
-            <div class="stat-box">MOVES: 0</div>
-            <div class="stat-box">SCORE: 0</div>
 
-            <div class="player-indicator">
-                <div class="circle active"></div>
+            <div class="stat-box">
+                SCORE: <span id="p1Score">0</span>
             </div>
 
+            <div class="player-indicator">
+                <div id="p1Circle" class="circle active"></div>
+            </div>
         </section>
 
+        <!-- game area -->
         <section class="game-board-wrapper">
 
-            <div class="game-board">
-
-                <div class="grid">
-                    <div class="card"><img src="img/apple.png"></div>
-                    <div class="card"><img src="img/banana.png"></div>
-                    <div class="card"><img src="img/coconut.png"></div>
-                    <div class="card"><img src="img/durian.png"></div>
-                    <div class="card"><img src="img/guava.png"></div>
-
-                    <div class="card"><img src="img/kiwi.png"></div>
-                    <div class="card"><img src="img/lychee.png"></div>
-                    <div class="card"><img src="img/papaya.png"></div>
-                    <div class="card"><img src="img/pineapple.png"></div>
-                    <div class="card"><img src="img/strawberry.png"></div>
-
-                    <div class="card"><img src="img/apple.png"></div>
-                    <div class="card"><img src="img/banana.png"></div>
-                    <div class="card"><img src="img/coconut.png"></div>
-                    <div class="card"><img src="img/durian.png"></div>
-                    <div class="card"><img src="img/guava.png"></div>
-
-                    <div class="card"><img src="img/kiwi.png"></div>
-                    <div class="card"><img src="img/lychee.png"></div>
-                    <div class="card"><img src="img/papaya.png"></div>
-                    <div class="card"><img src="img/pineapple.png"></div>
-                    <div class="card"><img src="img/strawberry.png"></div>
-
+            <!-- mobile score layout -->
+            <div class="mobile-score-row">
+                <div id="mobileP1" class="mobile-player active">
+                    <span class="mobile-name">PLAYER 1</span>
+                    <span class="mobile-score-text">Score: <span id="mobileP1Score">0</span></span>
                 </div>
 
+                <div id="mobileP2" class="mobile-player">
+                    <span class="mobile-name">PLAYER 2</span>
+                    <span class="mobile-score-text">Score: <span id="mobileP2Score">0</span></span>
+                </div>
             </div>
 
-            <div class="button-container">
-
-                <button class="reset-btn"> 
-                    <a href="#">RESET GAME</a>
-                </button>
-
-                <button class="menu-btn">
-                    <a href="index.html">BACK TO MENU</a>
-                </button>
-
+            <div class="game-board">
+                <div class="grid" id="grid"></div>
             </div>
 
+            <div class="button-row">
+                <button class="control-btn back-control" onclick="window.location.href='index.html'">
+                    BACK
+                </button>
+
+                <button class="control-btn reset-control" onclick="initGame()">
+                    RESET GAME
+                </button>
+            </div>
         </section>
 
-        <!-- Player 2 -->
+        <!-- player 2 -->
         <section class="sidebar">
-
             <div class="stat-box">PLAYER 2</div>
-            <div class="stat-box">MOVES: 0</div>
-            <div class="stat-box">SCORE: 0</div>
 
-            <div class="player-indicator">
-                <div class="circle"></div>
+            <div class="stat-box">
+                SCORE: <span id="p2Score">0</span>
             </div>
 
+            <div class="player-indicator">
+                <div id="p2Circle" class="circle"></div>
+            </div>
         </section>
 
     </main>
+
+    <script>
+        const fruits = [
+            "img/apple.png",
+            "img/banana.png",
+            "img/coconut.png",
+            "img/durian.png",
+            "img/guava.png",
+            "img/kiwi.png",
+            "img/lychee.png",
+            "img/papaya.png",
+            "img/pineapple.png",
+            "img/strawberry.png"
+        ];
+
+        let cards = [...fruits, ...fruits];
+        let flippedCards = [];
+        let matchedCount = 0;
+        let currentPlayer = 1;
+
+        let player1 = { score: 0 };
+        let player2 = { score: 0 };
+
+        const grid = document.getElementById("grid");
+
+        const p1Score = document.getElementById("p1Score");
+        const p2Score = document.getElementById("p2Score");
+        const p1Circle = document.getElementById("p1Circle");
+        const p2Circle = document.getElementById("p2Circle");
+
+        const mobileP1 = document.getElementById("mobileP1");
+        const mobileP2 = document.getElementById("mobileP2");
+        const mobileP1Score = document.getElementById("mobileP1Score");
+        const mobileP2Score = document.getElementById("mobileP2Score");
+
+        const flipSound = document.getElementById("flipSound");
+        const matchSound = document.getElementById("matchSound");
+        const winSound = document.getElementById("winSound");
+
+        function playSound(sound) {
+            sound.currentTime = 0;
+            sound.play().catch(() => { });
+        }
+
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function initGame() {
+            grid.innerHTML = "";
+            cards = shuffle([...fruits, ...fruits]);
+            flippedCards = [];
+            matchedCount = 0;
+            currentPlayer = 1;
+
+            player1 = { score: 0 };
+            player2 = { score: 0 };
+
+            updateUI();
+
+            cards.forEach((imagePath) => {
+                const card = document.createElement("div");
+                card.classList.add("card");
+                card.dataset.value = imagePath;
+                card.addEventListener("click", flipCard);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (
+                this.classList.contains("flipped") ||
+                this.classList.contains("matched") ||
+                flippedCards.length === 2
+            ) {
+                return;
+            }
+
+            const img = document.createElement("img");
+            img.src = this.dataset.value;
+
+            this.appendChild(img);
+            this.classList.add("flipped");
+            playSound(flipSound);
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.value === card2.dataset.value) {
+                setTimeout(() => {
+                    playSound(matchSound);
+                }, 300);
+
+                card1.classList.add("correct");
+                card2.classList.add("correct");
+
+                if (currentPlayer === 1) {
+                    player1.score++;
+                } else {
+                    player2.score++;
+                }
+
+                matchedCount++;
+                flippedCards = [];
+                updateUI();
+
+                setTimeout(() => {
+                    card1.classList.add("matched");
+                    card2.classList.add("matched");
+
+                    if (matchedCount === fruits.length) {
+                        setTimeout(() => {
+                            playSound(winSound);
+
+                            setTimeout(() => {
+                                declareWinner();
+                                initGame();
+                            }, 700);
+
+                        }, 500);
+                    }
+                }, 700);
+
+            } else {
+                setTimeout(() => {
+                    card1.innerHTML = "";
+                    card2.innerHTML = "";
+                    card1.classList.remove("flipped");
+                    card2.classList.remove("flipped");
+                    flippedCards = [];
+                    switchPlayer();
+                }, 700);
+            }
+        }
+
+        function switchPlayer() {
+            currentPlayer = currentPlayer === 1 ? 2 : 1;
+            updateUI();
+        }
+
+        function updateUI() {
+            p1Score.textContent = player1.score;
+            p2Score.textContent = player2.score;
+            mobileP1Score.textContent = player1.score;
+            mobileP2Score.textContent = player2.score;
+            p1Circle.classList.toggle("active", currentPlayer === 1);
+            p2Circle.classList.toggle("active", currentPlayer === 2);
+            mobileP1.classList.toggle("active", currentPlayer === 1);
+            mobileP2.classList.toggle("active", currentPlayer === 2);
+        }
+
+        function declareWinner() {
+            if (player1.score > player2.score) {
+                alert("Player 1 Wins! 🎉");
+            } else if (player2.score > player1.score) {
+                alert("Player 2 Wins! 🎉");
+            } else {
+                alert("It's a Draw! 🤝");
+            }
+        }
+
+        initGame();
+
+    </script>
+
+    <script src="javascript.js"></script>
 
 </body>
 

@@ -10,49 +10,72 @@
 </head>
 
 <body>
+
     <header class="navbar">
         <div class="logo">Memory Card Game</div>
 
         <nav>
-            <ul class="nav-links" id="navLinks">
+            <ul id="navLinks" class="nav-links">
+                <li>
+                    <button id="themeToggle" class="theme-btn">
+                        <img id="themeIcon" src="img/dark.png" alt="theme toggle">
+                    </button>
+                </li>
+                
                 <li><a href="index.html">Home</a></li>
                 <li><a href="instructions.html">Instructions</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
 
+        <button id="menuToggle" class="menu-btn">
+            <img id="menuIcon" src="img/menu2.png" alt="menu">
+        </button>
+
     </header>
 
-    <main class="container"
-        style="flex-direction: column; justify-content: center; height: auto; min-height: calc(100vh - 80px);">
+    <main class="instruction-container">
 
         <div class="title-section">
-            <h1 style="margin-top: 20px;">How to Play</h1>
-            <p style="color: #777;">Master your memory in three simple steps</p>
+            <h1>How to Play</h1>
+            <p>Master your memory in three simple steps</p>
         </div>
 
         <section class="instructions-grid">
 
             <div class="step-card">
                 <h3>Flip & Reveal</h3>
-                <p>Click any card to reveal a hidden fruit. Pick a second card to find its identical twin!</p>
-
+                <p>
+                    Click any card to reveal a hidden fruit.
+                    Pick a second card to find its identical twin!
+                </p>
             </div>
 
             <div class="step-card">
                 <h3>Match Pairs</h3>
-                <p>If they match, they stay! If not, they'll flip back. Remember their positions carefully.</p>
+                <p>
+                    If they match, they stay! If not, they'll flip back.
+                    Remember their positions carefully.
+                </p>
             </div>
 
             <div class="step-card">
                 <h3>Win the Game</h3>
-                <p><b>Solo:</b> Finish in the fewest moves. <br><b>2-Player:</b> Collect more pairs than your opponent.
+                <p>
+                    <b>Solo:</b> Finish in the fewest moves. <br>
+                    <b>2-Player:</b> Collect more pairs than your opponent.
                 </p>
-
             </div>
+
         </section>
 
+        <div class="back-btn-home">
+            <a href="index.html" class="back-btn">BACK TO MENU</a>
+        </div>
+
     </main>
+
+    <script src="javascript.js"></script>
 
 </body>
 
